@@ -1,15 +1,17 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
-// const livros = require('./src/routes/livros');
 const rotas = require('./src/routes')
 
+const corsOptions = {
+  origin: "http://localhost:3000",  // Substitua pelo seu domínio/URL de origem
+  credentials: true, // Permitir credenciais (cookies, cabeçalhos de autenticação)
+};
+
 const app = express();
-app.use(cors());
+app.use(cors(corsOptions));
 app.use(express.json());
 rotas(app)
-// app.use('/livros', livros);
-
 
 const PORT = process.env.PORT || 8080;
 
